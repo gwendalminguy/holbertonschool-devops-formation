@@ -8,6 +8,6 @@ RUN go build -o /app/server .
 
 FROM alpine:3.20
 
-COPY --from=build /app/server /server
+COPY --from=builder /app/server /server
 
 CMD ["/server"]
