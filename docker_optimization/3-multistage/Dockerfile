@@ -4,7 +4,7 @@ WORKDIR /src
 
 COPY . .
 
-RUN go build -o /app/server .
+RUN CGO_ENABLED=0 go build -o /app/server .
 
 FROM alpine:3.20
 
