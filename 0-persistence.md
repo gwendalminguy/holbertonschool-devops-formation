@@ -16,7 +16,7 @@ This succession of commands will pull a `postgres` image, to build a container w
 | 6 | `CTRL-D` | Exits the container. |
 | 7 | `docker rm -f hello-world` | ... |
 | 8 | `docker run -d --name hello-world -e POSTGRES_PASSWORD=password -v data:/var/lib/postgresql` | Rereates a container named **hello-world** in the background, using the same named  volume. |
-| 9 | `docker exec -it hello-world psql -U postgres` | Starts an interactive `psql` session in the container. |
+| 9 | `docker exec -it hello-world psql -U postgres` | Starts another interactive `psql` session in the container. |
 | 10 | `SELECT * FROM test;` | Reads the previously written data, proving persistence. |
 | 11 | `CTRL-D` | Exits the container. |
 | 12 | `docker rm -f hello-world` | Stops and removes the container. |
@@ -25,5 +25,5 @@ This succession of commands will pull a `postgres` image, to build a container w
 ## Observations
 
 1. A Docker volume has its own lifecycle, independent of the container using it, and removing a container does not remove its associated named volume.
-3. Recreating a container with the same named volume makes previously stored data available again.
-4. Removing the volume permanently deletes the data stored in it.
+2. Recreating a container with the same named volume makes previously stored data available again.
+3. Removing the volume permanently deletes the data stored in it.
