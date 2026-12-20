@@ -16,6 +16,6 @@ RUN npm install
 
 COPY . .
 
-HEALTHCHECK CMD curl -f http://localhost:8080/health || exit 1
+HEALTHCHECK CMD curl -f http://localhost:3000/health || exit 1
 
 CMD ["node", "server.js"]
